@@ -1,0 +1,6 @@
+@VillagersRequired_HostAddress = http://localhost:5199
+
+GET {{VillagersRequired_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

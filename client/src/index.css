@@ -1,0 +1,515 @@
+/* Design tokens ported from villagers-required.html. The proof-of-concept is
+   the visual reference for the whole app, so the palette, type sizes, and
+   radii come across unchanged rather than being re-invented here. */
+:root {
+  --bg: #1b1916;
+  --panel: #262320;
+  --panel2: #2f2b27;
+  --line: #3c372f;
+  --txt: #e8e2d5;
+  --muted: #a39d8e;
+  --hint: #736d5f;
+  --info: #c89b3c;
+  --infobg: #3a3119;
+  --food: #5bbf5b;
+  --wood: #e0a32e;
+  --gold: #e6c200;
+  /* The proof-of-concept surfaces no errors, so it has no danger colour. */
+  --danger: #d9584a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--txt);
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* The proof-of-concept runs full-bleed rather than in a centred column — with
+   111 unit chips wrapping into rows, the extra width earns its keep. */
+.app {
+  padding: 24px;
+}
+
+.muted {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* The proof-of-concept is a single page with no navigation, so the bar below
+   has no counterpart to port and is authored in the same visual language. */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 52px;
+  padding: 0 24px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav a {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--txt);
+}
+
+.nav-right {
+  margin-left: auto;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel2);
+  color: var(--txt);
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: #544d41;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+  padding: 6px 8px;
+}
+
+.btn-ghost:hover {
+  color: var(--txt);
+  border-color: var(--line);
+}
+
+.lede {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+/* Unit chips, grouped by category — ported from the proof-of-concept's
+   .cat / .grid / .u rules. The chip is a <button> here rather than a <div>,
+   so it needs font-family: inherit to escape the browser default. */
+.label {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 8px;
+}
+
+.cat {
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.u {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 66px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.u:hover {
+  border-color: #544d41;
+}
+
+.u.on {
+  border-color: var(--info);
+  background: var(--infobg);
+}
+
+.u .n {
+  font-size: 10.5px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.u.on .n {
+  color: var(--info);
+}
+
+.u .c {
+  font-size: 9.5px;
+  color: var(--hint);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 18px 0;
+}
+
+/* Results panel — ported from the proof-of-concept's .res / .row / .bar rules.
+   Bar widths are set inline because they're data, not style. */
+.res {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.rh {
+  margin-bottom: 14px;
+}
+
+.rh .t {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rh .s {
+  font-size: 11px;
+  color: var(--hint);
+  margin-top: 2px;
+}
+
+.empty {
+  text-align: center;
+  padding: 18px;
+  font-size: 13px;
+  color: var(--hint);
+}
+
+/* Selected-unit list. The proof-of-concept row also carried a building-count
+   stepper and a tier dropdown; both are out of MVP, so the row is just the
+   name, its cost, and a remove control. */
+.uc {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.uc:last-of-type {
+  border-bottom: none;
+}
+
+.ucn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 150px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--txt);
+}
+
+.uc-meta {
+  font-size: 11px;
+  color: var(--hint);
+}
+
+/* The proof-of-concept used a bare <x> tag here; a button is the right element
+   for something clickable, so it needs the browser defaults stripped. */
+.x {
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--muted);
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+.x:hover {
+  opacity: 1;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.row:last-of-type {
+  border-bottom: none;
+}
+
+.ic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--bg);
+}
+
+.rl {
+  width: 42px;
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.rr {
+  width: 48px;
+  flex-shrink: 0;
+  font-size: 10px;
+  color: var(--hint);
+}
+
+.bar {
+  flex: 1;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--panel2);
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+
+.rn {
+  min-width: 46px;
+  text-align: right;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #544d41;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.total b {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--txt);
+}
+
+.input {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel2);
+  color: var(--txt);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--info);
+}
+
+.btn-primary {
+  border-color: var(--info);
+  background: var(--info);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.btn-primary:hover:not(:disabled) {
+  border-color: #d8ab4c;
+  background: #d8ab4c;
+}
+
+.save {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.error {
+  font-size: 12px;
+  color: var(--danger);
+}
+
+/* Auth forms. The proof-of-concept has none, so these are authored in its
+   visual language. Unlike the calculator they want a narrow centred column
+   rather than the full-bleed layout. */
+.form {
+  max-width: 340px;
+  margin: 40px auto;
+  padding: 20px 22px;
+  background: var(--panel);
+  border-radius: 12px;
+}
+
+.form h2 {
+  margin-bottom: 16px;
+}
+
+.form .error {
+  margin-bottom: 12px;
+}
+
+.field {
+  margin-bottom: 12px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.field .input {
+  width: 100%;
+}
+
+.form .btn {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.form-alt {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--hint);
+}
+
+.form-alt a {
+  color: var(--info);
+}
+
+.page-title {
+  margin-bottom: 16px;
+}
+
+.panel {
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+/* Ported from the proof-of-concept's .ftab reference table. Its rules centre
+   every cell, which suits a numeric grid but not a list of names — so the
+   default here is left-aligned and the action column opts back out. */
+.ftab {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.ftab th,
+.ftab td {
+  padding: 9px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.ftab thead th {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.ftab tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.col-units {
+  color: var(--hint);
+}
+
+.col-actions {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+}
+
+a.btn {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.btn-danger {
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  border-color: var(--danger);
+}
+
+/* The wireframes call for a dashed box in place of the table when there is
+   nothing to list. */
+.empty-box {
+  padding: 28px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--hint);
+}
