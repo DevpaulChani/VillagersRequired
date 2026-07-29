@@ -115,3 +115,4 @@ C:\Users\devpa\workspace\FullStackCapstoneDevpaulChani\VilagersRequired\obj\Debu
 C:\Users\devpa\workspace\FullStackCapstoneDevpaulChani\VilagersRequired\obj\Debug\net8.0\VillagersRequired.pdb
 C:\Users\devpa\workspace\FullStackCapstoneDevpaulChani\VilagersRequired\obj\Debug\net8.0\VillagersRequired.genruntimeconfig.cache
 C:\Users\devpa\workspace\FullStackCapstoneDevpaulChani\VilagersRequired\obj\Debug\net8.0\ref\VillagersRequired.dll
+C:\Users\devpa\workspace\FullStackCapstoneDevpaulChani\VilagersRequired\obj\Debug\net8.0\VillagersRequired.sourcelink.json
