@@ -15,10 +15,8 @@ public class CompositionController : ControllerBase
 {
     private VillagersRequiredDbContext _dbContext;
 
-    // The MVP has no civilization picker and no building counts, but both
-    // columns are non-nullable, so saves write these fixed values. Restoring
-    // either feature means taking the value off the DTO again.
-    private const int GenericCivilizationId = 1;
+    // The MVP has no building counts, but the column is non-nullable, so saves
+    // write this fixed value. Restoring the feature means taking it off the DTO.
     private const int DefaultBuildingCount = 1;
 
     public CompositionController(VillagersRequiredDbContext context)
@@ -34,6 +32,13 @@ public class CompositionController : ControllerBase
             .Where(up => up.IdentityUserId == identityUserId)
             .Select(up => (int?)up.Id)
             .SingleOrDefault();
+    }
+
+    // Without this an unknown id reaches the database and comes back as an FK
+    // violation, which surfaces to the client as a 500 rather than a 400.
+    private bool CivilizationExists(int civilizationId)
+    {
+        return _dbContext.Civilizations.Any(c => c.Id == civilizationId);
     }
 
     private Composition GetOwned(int id, int profileId)
@@ -91,10 +96,15 @@ public class CompositionController : ControllerBase
             return Unauthorized();
         }
 
+        if (!CivilizationExists(dto.CivilizationId))
+        {
+            return BadRequest("Unknown civilization.");
+        }
+
         Composition composition = new Composition
         {
             Name = dto.Name,
-            CivilizationId = GenericCivilizationId,
+            CivilizationId = dto.CivilizationId,
             UserProfileId = (int)profileId,
             CompositionUnits = (dto.CompositionUnits ?? [])
                 .Select(cu => new CompositionUnit
@@ -123,6 +133,11 @@ public class CompositionController : ControllerBase
             return Unauthorized();
         }
 
+        if (!CivilizationExists(dto.CivilizationId))
+        {
+            return BadRequest("Unknown civilization.");
+        }
+
         Composition composition = _dbContext.Compositions
             .Include(c => c.CompositionUnits)
             .SingleOrDefault(c => c.Id == id && c.UserProfileId == profileId);
@@ -133,7 +148,7 @@ public class CompositionController : ControllerBase
         }
 
         composition.Name = dto.Name;
-        composition.CivilizationId = GenericCivilizationId;
+        composition.CivilizationId = dto.CivilizationId;
 
         // replace the unit rows wholesale rather than diffing them
         _dbContext.CompositionUnits.RemoveRange(composition.CompositionUnits);

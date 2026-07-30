@@ -101,6 +101,7 @@ C:\Users\devpa\workspace\FullStackCapstoneDevpaulChani\VilagersRequired\obj\Debu
 C:\Users\devpa\workspace\FullStackCapstoneDevpaulChani\VilagersRequired\obj\Debug\net8.0\VillagersRequired.csproj.CoreCompileInputs.cache
 C:\Users\devpa\workspace\FullStackCapstoneDevpaulChani\VilagersRequired\obj\Debug\net8.0\VillagersRequired.MvcApplicationPartsAssemblyInfo.cs
 C:\Users\devpa\workspace\FullStackCapstoneDevpaulChani\VilagersRequired\obj\Debug\net8.0\VillagersRequired.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\devpa\workspace\FullStackCapstoneDevpaulChani\VilagersRequired\obj\Debug\net8.0\VillagersRequired.sourcelink.json
 C:\Users\devpa\workspace\FullStackCapstoneDevpaulChani\VilagersRequired\obj\Debug\net8.0\staticwebassets.build.json
 C:\Users\devpa\workspace\FullStackCapstoneDevpaulChani\VilagersRequired\obj\Debug\net8.0\staticwebassets.development.json
 C:\Users\devpa\workspace\FullStackCapstoneDevpaulChani\VilagersRequired\obj\Debug\net8.0\staticwebassets\msbuild.VillagersRequired.Microsoft.AspNetCore.StaticWebAssets.props
@@ -115,4 +116,3 @@ C:\Users\devpa\workspace\FullStackCapstoneDevpaulChani\VilagersRequired\obj\Debu
 C:\Users\devpa\workspace\FullStackCapstoneDevpaulChani\VilagersRequired\obj\Debug\net8.0\VillagersRequired.pdb
 C:\Users\devpa\workspace\FullStackCapstoneDevpaulChani\VilagersRequired\obj\Debug\net8.0\VillagersRequired.genruntimeconfig.cache
 C:\Users\devpa\workspace\FullStackCapstoneDevpaulChani\VilagersRequired\obj\Debug\net8.0\ref\VillagersRequired.dll
-C:\Users\devpa\workspace\FullStackCapstoneDevpaulChani\VilagersRequired\obj\Debug\net8.0\VillagersRequired.sourcelink.json

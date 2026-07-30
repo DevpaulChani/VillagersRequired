@@ -6,9 +6,13 @@ export default function MyComps() {
   // undefined until the fetch comes back, so the empty state doesn't flash
   const [comps, setComps] = useState();
   const [deleteError, setDeleteError] = useState("");
+  // separate from deleteError — a failed load has no table to render it beside
+  const [loadError, setLoadError] = useState("");
 
   useEffect(() => {
-    getCompositions().then(setComps);
+    getCompositions()
+      .then(setComps)
+      .catch((error) => setLoadError(error.message));
   }, []);
 
   const remove = (comp) => {
@@ -24,7 +28,11 @@ export default function MyComps() {
   };
 
   if (comps === undefined) {
-    return <p className="muted">Loading...</p>;
+    return loadError ? (
+      <p className="error">{loadError}</p>
+    ) : (
+      <p className="muted">Loading...</p>
+    );
   }
 
   return (

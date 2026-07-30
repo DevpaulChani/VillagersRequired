@@ -5,6 +5,7 @@ namespace VillagersRequired.Models.DTOs;
 public class CompositionSaveDTO
 {
     public string Name { get; set; }
+    public int CivilizationId { get; set; }
     public List<CompositionUnitSaveDTO> CompositionUnits { get; set; }
 }
 

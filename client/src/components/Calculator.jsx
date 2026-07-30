@@ -46,13 +46,13 @@ export default function Calculator() {
   const { id } = useParams();
 
   useEffect(() => {
-    Promise.all([getUnits(), getUnitCategories(), getCivilizations()]).then(
-      ([u, c, civs]) => {
+    Promise.all([getUnits(), getUnitCategories(), getCivilizations()])
+      .then(([u, c, civs]) => {
         setUnits(u);
         setCategories(c);
         setCivilizations(civs);
-      }
-    );
+      })
+      .catch((loadError) => setError(loadError.message));
   }, []);
 
   // Only the edit route has an id. Going back to "/" doesn't need to clear
@@ -101,8 +101,10 @@ export default function Calculator() {
       .catch((saveError) => setError(saveError.message));
   };
 
+  // error is otherwise only rendered inside the results block, which this guard
+  // returns before — so a failed load has to surface it here or it never shows.
   if (!units.length) {
-    return <p>Loading...</p>;
+    return error ? <p className="error">{error}</p> : <p>Loading...</p>;
   }
 
   const selectedUnits = units.filter((u) => selectedIds.has(u.id));
