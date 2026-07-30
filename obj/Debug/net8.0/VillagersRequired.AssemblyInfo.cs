@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("VillagersRequired")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+73afdf4e432b1581928509f66ade901fca0248c6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+00a931ae2dbd45bf5eb73269daa8cc77e4ca8277")]
 [assembly: System.Reflection.AssemblyProductAttribute("VillagersRequired")]
 [assembly: System.Reflection.AssemblyTitleAttribute("VillagersRequired")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
