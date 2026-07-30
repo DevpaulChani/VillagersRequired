@@ -252,9 +252,12 @@ export default function Calculator() {
         {civNote && <p className="civ-note">{civNote}</p>}
       </div>
 
+      {/* <details> rather than a state-driven toggle — collapsing is purely
+          presentational, and the native element brings keyboard and
+          screen-reader behaviour with it. */}
       {categories.map((category) => (
-        <div className="cat" key={category.id}>
-          <h3 className="label">{category.name}</h3>
+        <details className="cat" key={category.id} open>
+          <summary className="label">{category.name}</summary>
           <div className="grid">
             {units
               .filter((u) => u.unitCategoryId === category.id)
@@ -274,7 +277,7 @@ export default function Calculator() {
                 );
               })}
           </div>
-        </div>
+        </details>
       ))}
     </div>
   );
