@@ -24,7 +24,7 @@ export default function Register({ setLoggedInUser }) {
         setLoggedInUser(user);
         navigate("/");
       })
-      .catch(() => setError("Registration failed. That email or username may be taken."));
+      .catch((registerError) => setError(registerError.message));
   };
 
   return (

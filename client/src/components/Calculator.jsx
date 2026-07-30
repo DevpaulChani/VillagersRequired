@@ -1,16 +1,20 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { getUnitCategories, getUnits } from "../managers/gameManager";
+import {
+  getCivilizations,
+  getUnitCategories,
+  getUnits,
+} from "../managers/gameManager";
 import {
   createComposition,
   getComposition,
   updateComposition,
 } from "../managers/compositionManager";
 import { calculateVillagers, gatherRate, RESOURCES } from "../calc/villagers";
+import { CIV_BONUSES } from "../data/civBonuses.js";
 
-// MVP has no civilization picker, so every calculation runs as Generic, whose
-// CIV_BONUSES entry is empty. Restoring the feature means putting the dropdown
-// back and passing its value here — the calc already takes a civ id.
+// Generic — the civ the calculator starts on, and the one with an empty
+// CIV_BONUSES entry, so an unpicked civ calculates off the base rates.
 const GENERIC_CIVILIZATION_ID = 1;
 
 const RESOURCE_COLORS = {
@@ -31,7 +35,9 @@ const costLabel = (unit) => {
 export default function Calculator() {
   const [units, setUnits] = useState([]);
   const [categories, setCategories] = useState([]);
+  const [civilizations, setCivilizations] = useState([]);
   const [selectedIds, setSelectedIds] = useState(new Set());
+  const [civilizationId, setCivilizationId] = useState(GENERIC_CIVILIZATION_ID);
   const [name, setName] = useState("");
   const [error, setError] = useState("");
   const navigate = useNavigate();
@@ -40,10 +46,13 @@ export default function Calculator() {
   const { id } = useParams();
 
   useEffect(() => {
-    Promise.all([getUnits(), getUnitCategories()]).then(([u, c]) => {
-      setUnits(u);
-      setCategories(c);
-    });
+    Promise.all([getUnits(), getUnitCategories(), getCivilizations()]).then(
+      ([u, c, civs]) => {
+        setUnits(u);
+        setCategories(c);
+        setCivilizations(civs);
+      }
+    );
   }, []);
 
   // Only the edit route has an id. Going back to "/" doesn't need to clear
@@ -57,6 +66,7 @@ export default function Calculator() {
     getComposition(id)
       .then((comp) => {
         setName(comp.name);
+        setCivilizationId(comp.civilizationId);
         setSelectedIds(new Set(comp.compositionUnits.map((cu) => cu.unitId)));
       })
       .catch((loadError) => setError(loadError.message));
@@ -78,6 +88,7 @@ export default function Calculator() {
     setError("");
     const composition = {
       name: name.trim(),
+      civilizationId,
       compositionUnits: [...selectedIds].map((unitId) => ({ unitId })),
     };
 
@@ -95,10 +106,14 @@ export default function Calculator() {
   }
 
   const selectedUnits = units.filter((u) => selectedIds.has(u.id));
-  const { totals, total } = calculateVillagers(
+  const { totals, total, foodGenerated } = calculateVillagers(
     selectedUnits,
-    GENERIC_CIVILIZATION_ID
+    civilizationId
   );
+  // 29 of the 54 civs bonus nothing the calc models (techs, combat, Age-up
+  // timing, non-Farm food), so they compute identically to Generic. The note is
+  // what explains an unchanged number to someone who just picked one of them.
+  const civNote = CIV_BONUSES[civilizationId]?.note;
   // Matches the proof-of-concept: a resource nothing costs gets no row at all,
   // and every bar is scaled against the largest row rather than the total.
   const shownResources = RESOURCES.filter((r) => totals[r] > 1e-3);
@@ -112,33 +127,8 @@ export default function Calculator() {
         requirement.
       </p>
 
-      {categories.map((category) => (
-        <div className="cat" key={category.id}>
-          <h3 className="label">{category.name}</h3>
-          <div className="grid">
-            {units
-              .filter((u) => u.unitCategoryId === category.id)
-              .map((unit) => {
-                const on = selectedIds.has(unit.id);
-                return (
-                  <button
-                    key={unit.id}
-                    type="button"
-                    className={on ? "u on" : "u"}
-                    onClick={() => toggleUnit(unit.id)}
-                    aria-pressed={on}
-                  >
-                    <span className="n">{unit.name}</span>
-                    <span className="c">{costLabel(unit)}</span>
-                  </button>
-                );
-              })}
-          </div>
-        </div>
-      ))}
-
-      <hr />
-
+      {/* Results lead the page — the answer is the point of the tool, and the
+          unit grid below is long enough to push it off-screen otherwise. */}
       <div className="res">
         <div className="rh">
           <div className="t">Villagers needed</div>
@@ -186,7 +176,7 @@ export default function Calculator() {
                   {resource[0].toUpperCase() + resource.slice(1)}
                 </div>
                 <div className="rr">
-                  {gatherRate(resource, GENERIC_CIVILIZATION_ID).toFixed(3)}/s
+                  {gatherRate(resource, civilizationId).toFixed(3)}/s
                 </div>
                 <div className="bar">
                   <i
@@ -199,6 +189,15 @@ export default function Calculator() {
                 <div className="rn">{totals[resource].toFixed(1)}</div>
               </div>
             ))}
+
+            {/* Without this the food row just comes out lower than the costs
+                imply, with nothing on screen saying why. */}
+            {foodGenerated > 0 && (
+              <p className="civ-effect">
+                Wood gatherers also produce {foodGenerated.toFixed(2)} food/s,
+                lowering the food villagers needed.
+              </p>
+            )}
 
             <div className="total">
               <span>Total villagers</span>
@@ -227,6 +226,54 @@ export default function Calculator() {
           </>
         )}
       </div>
+
+      <hr />
+
+      {/* Options run in the id order the API returns, which keeps Generic
+          first rather than sorting it into the G's. */}
+      <div className="civ">
+        <label className="label" htmlFor="civ">
+          Civilization
+        </label>
+        <select
+          id="civ"
+          className="input civ-select"
+          value={civilizationId}
+          onChange={(e) => setCivilizationId(Number(e.target.value))}
+        >
+          {civilizations.map((civ) => (
+            <option key={civ.id} value={civ.id}>
+              {civ.name}
+            </option>
+          ))}
+        </select>
+        {civNote && <p className="civ-note">{civNote}</p>}
+      </div>
+
+      {categories.map((category) => (
+        <div className="cat" key={category.id}>
+          <h3 className="label">{category.name}</h3>
+          <div className="grid">
+            {units
+              .filter((u) => u.unitCategoryId === category.id)
+              .map((unit) => {
+                const on = selectedIds.has(unit.id);
+                return (
+                  <button
+                    key={unit.id}
+                    type="button"
+                    className={on ? "u on" : "u"}
+                    onClick={() => toggleUnit(unit.id)}
+                    aria-pressed={on}
+                  >
+                    <span className="n">{unit.name}</span>
+                    <span className="c">{costLabel(unit)}</span>
+                  </button>
+                );
+              })}
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

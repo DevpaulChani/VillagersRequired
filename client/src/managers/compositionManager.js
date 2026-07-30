@@ -18,8 +18,8 @@ export const getComposition = (id) => {
   });
 };
 
-// composition is { name, compositionUnits: [{ unitId }] } — the server fills in
-// UserProfileId from the cookie, plus civilization and building count
+// composition is { name, civilizationId, compositionUnits: [{ unitId }] } — the
+// server fills in UserProfileId from the cookie, plus the building count
 export const createComposition = (composition) => {
   return fetch(_apiUrl, {
     method: "POST",

@@ -358,6 +358,40 @@ hr {
   border-color: var(--info);
 }
 
+/* Civilization picker. The proof-of-concept has no counterpart, so this is
+   authored in its visual language: the same .label as the unit categories
+   above a control reusing .input. */
+.civ {
+  margin-bottom: 18px;
+}
+
+/* .label is otherwise only used on <h3>, which is already a block — a <label>
+   is not, so its margin-bottom would collapse against the select. */
+.civ .label {
+  display: block;
+}
+
+/* The dropdown list itself is drawn by the OS, not by these rules —
+   color-scheme is what makes it come back dark instead of white. */
+.civ-select {
+  color-scheme: dark;
+  min-width: 220px;
+  cursor: pointer;
+}
+
+.civ-note {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--hint);
+}
+
+/* Sits with the resource rows, so it picks up their muted-not-hint weight. */
+.civ-effect {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--food);
+}
+
 .btn-primary {
   border-color: var(--info);
   background: var(--info);
@@ -501,6 +535,11 @@ a.btn {
 
 .btn-danger:hover {
   border-color: var(--danger);
+}
+
+/* Trailing call-to-action below the comps table. */
+.page-actions {
+  margin-top: 16px;
 }
 
 /* The wireframes call for a dashed box in place of the table when there is

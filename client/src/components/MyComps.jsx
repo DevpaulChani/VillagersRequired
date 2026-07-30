@@ -40,6 +40,7 @@ export default function MyComps() {
             <thead>
               <tr>
                 <th>Comp Name</th>
+                <th>Civilization</th>
                 <th>Units</th>
                 <th className="col-actions"></th>
               </tr>
@@ -48,6 +49,7 @@ export default function MyComps() {
               {comps.map((comp) => (
                 <tr key={comp.id}>
                   <td>{comp.name}</td>
+                  <td>{comp.civilization.name}</td>
                   <td className="col-units">
                     {comp.compositionUnits.map((cu) => cu.unit.name).join(", ")}
                   </td>
@@ -69,6 +71,14 @@ export default function MyComps() {
           </table>
         </div>
       )}
+
+      {/* Outside the conditional above — the empty state is where this is
+          most useful, so it can't live inside the table branch. */}
+      <div className="page-actions">
+        <Link className="btn btn-primary" to="/">
+          Create a comp
+        </Link>
+      </div>
     </div>
   );
 }

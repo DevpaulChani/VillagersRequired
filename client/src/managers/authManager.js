@@ -27,14 +27,25 @@ export const logout = () => {
   return fetch(_apiUrl + "/logout").then(() => null);
 };
 
+// A rejected registration comes back as IdentityResult.Errors —
+// [{ code, description }] — and the descriptions are already user-facing
+// ("Passwords must have at least one lowercase ('a'-'z')."). Collapsing them
+// into one generic message is what made a password complaint read as a
+// duplicate email or username.
 export const register = (userProfile) => {
   return fetch(_apiUrl + "/register", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(userProfile),
-  }).then((res) => {
+  }).then(async (res) => {
     if (!res.ok) {
-      throw new Error("Registration failed");
+      // Only a failed CreateAsync has that body — a 500 has no usable one
+      const errors = await res.json().catch(() => null);
+      throw new Error(
+        Array.isArray(errors) && errors.length
+          ? errors.map((e) => e.description).join(" ")
+          : "Registration failed. Please try again."
+      );
     }
     return tryGetLoggedInUser();
   });
